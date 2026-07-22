@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reflection Agent Guide</title>
+  <style>
+    body { margin: 0; font-family: Inter, Arial, sans-serif; background: #f0f7ff; color: #102a43; }
+    .container { max-width: 1000px; margin: auto; padding: 2rem 1.2rem 3rem; }
+    .hero { background: linear-gradient(135deg, #2563eb 0%, #8b5cf6 100%); color: white; border-radius: 28px; padding: 2rem; box-shadow: 0 24px 70px rgba(15, 23, 42, 0.16); }
+    .hero h1 { margin: 0 0 0.7rem; font-size: 2.5rem; line-height: 1.05; }
+    .hero p { margin: 0; font-size: 1.05rem; line-height: 1.65; max-width: 780px; }
+    .card { background: white; border-radius: 24px; padding: 1.5rem; box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08); margin-top: 1.6rem; }
+    h2 { color: #0f172a; margin-top: 2rem; }
+    h3 { margin-top: 1.2rem; }
+    .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .flow-step { background: #eff6ff; border-radius: 18px; padding: 1.2rem; position: relative; overflow: hidden; }
+    .flow-step::before { content: attr(data-step); position: absolute; top: 1rem; right: 1rem; font-weight: 800; color: #3b82f6; font-size: 1.1rem; }
+    .flow-step p { margin: 0.65rem 0 0; }
+    .code { background: #0f172a; color: #e2e8f0; border-radius: 18px; padding: 1rem; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.95rem; line-height: 1.5; }
+    ul { padding-left: 1.15rem; }
+    li { margin-bottom: 0.7rem; }
+    .highlight { background: #e0f2fe; border-left: 6px solid #3b82f6; padding: 1rem 1.1rem; border-radius: 14px; margin: 1.4rem 0; }
+    .small-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .small-card { background: #ffffff; border-radius: 18px; padding: 1rem; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06); }
+    .small-card strong { display: block; margin-bottom: 0.6rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <h1>Reflection Agent Guide</h1>
+      <p>Learn how a reflection agent works with a simple story: the model makes an answer, checks it, rewrites it, and repeats until it gets better.</p>
+    </section>
+
+    <div class="card">
+      <h2>What is a reflection agent?</h2>
+      <p>A reflection agent is like a student who writes an answer, asks a mentor to review it, then reworks the answer using the mentor’s feedback.</p>
+      <div class="small-grid">
+        <div class="small-card">
+          <strong>Goal</strong>
+          <p>Improve the answer by reflecting on it.</p>
+        </div>
+        <div class="small-card">
+          <strong>Use case</strong>
+          <p>Better for hard tasks where the first answer may be weak.</p>
+        </div>
+        <div class="small-card">
+          <strong>Pattern</strong>
+          <p>Attempt → Review → Improve → Repeat.</p>
+        </div>
+      </div>
+    </div>
+
+    <h2>How it works</h2>
+    <div class="flow">
+      <div class="flow-step" data-step="1">
+        <strong>Task</strong>
+        <p>The notebook receives the problem description.</p>
+      </div>
+      <div class="flow-step" data-step="2">
+        <strong>First answer</strong>
+        <p>The model writes an initial attempt.</p>
+      </div>
+      <div class="flow-step" data-step="3">
+        <strong>Review</strong>
+        <p>A critic checks whether the answer is good or needs fixes.</p>
+      </div>
+      <div class="flow-step" data-step="4">
+        <strong>Revise</strong>
+        <p>The model improves the answer using the feedback.</p>
+      </div>
+      <div class="flow-step" data-step="5">
+        <strong>Repeat</strong>
+        <p>If not good enough, do the cycle again.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Easy code example</h2>
+      <p>Here is a simple reflection agent pattern. It shows the main steps in code.</p>
+      <div class="code"><code>class ReflectionState(TypedDict):
+  task: str
+  attempts: List[str]
+  reviews: List[str]
+  iteration: int
+  result: str
+
+
+def reflection_act(state: ReflectionState) -> Dict:
+  iteration = state.get("iteration", 0)
+  attempts = state.get("attempts", [])
+  task = state.get("task", "")
+
+  prompt = f"Task: {task}\nWrite an answer:" 
+  response = llm.invoke([HumanMessage(content=prompt)])
+
+  return {
+    "attempts": attempts + [response.content],
+    "iteration": iteration + 1
+  }
+
+
+def reflection_review(state: ReflectionState) -> Dict:
+  latest = state.get("attempts", [""])[-1]
+  task = state.get("task", "")
+
+  review = critic.invoke([HumanMessage(content=f"Check this answer:\n{latest}\nIs it correct?")])
+  return {"reviews": state.get("reviews", []) + [review.content]}
+
+
+def reflection_revise(state: ReflectionState) -> Dict:
+  latest = state.get("attempts", [""])[-1]
+  review = state.get("reviews", [""])[-1]
+
+  revised = llm.invoke([HumanMessage(content=f"Improve this answer:\n{latest}\nBased on: {review}")])
+  return {"attempts": state.get("attempts", [])[:-1] + [revised.content]}
+
+
+def reflection_continue(state: ReflectionState) -> Literal["revise", "end"]:
+  iteration = state.get("iteration", 0)
+  return "end" if iteration >= 3 else "revise"
+</code></div>
+      <div class="highlight">This pattern uses the model twice: once to generate an answer and once to reflect on it. Then it rewrites the answer.</div>
+    </div>
+
+    <div class="card">
+      <h2>What each part means</h2>
+      <ul>
+        <li><strong>ReflectionState</strong> stores the task, all attempts, review notes, and how many tries have happened.</li>
+        <li><strong>reflection_act()</strong> is the first answer attempt.</li>
+        <li><strong>reflection_review()</strong> is the mentor reviewing that answer.</li>
+        <li><strong>reflection_revise()</strong> reworks the answer using review feedback.</li>
+        <li><strong>reflection_continue()</strong> decides whether to stop or try again.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Student-friendly story</h2>
+      <p>Imagine a buddy studying for an exam:</p>
+      <ul>
+        <li>They write an answer.</li>
+        <li>Their friend checks the answer and says what’s wrong.</li>
+        <li>They rewrite the answer with the new advice.</li>
+        <li>They repeat this until the answer is solid.</li>
+      </ul>
+    </div>
+
+    <h2>Why it is useful</h2>
+    <p>The reflection agent is great for tricky tasks because it gives the model a chance to think again and improve the response instead of stopping after the first try.</p>
+  </div>
+</body>
+</html>

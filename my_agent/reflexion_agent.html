@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reflexion Agent Visual Guide</title>
+  <style>
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background: #f3f8ff;
+      color: #1f2937;
+      margin: 0;
+      padding: 0;
+    }
+    .page {
+      max-width: 1000px;
+      margin: auto;
+      padding: 2rem 1.5rem 3rem;
+    }
+    h1, h2, h3 {
+      color: #0f172a;
+      margin-top: 1.75rem;
+    }
+    .hero {
+      background: linear-gradient(135deg, #2563eb 0%, #38bdf8 100%);
+      color: white;
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+      margin-bottom: 2rem;
+    }
+    .hero p {
+      max-width: 760px;
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+    .hero-title {
+      font-size: 2.3rem;
+      margin-bottom: 0.5rem;
+    }
+    .highlight-box {
+      background: white;
+      border-radius: 18px;
+      padding: 1.3rem 1.5rem;
+      box-shadow: 0 12px 40px rgba(15, 23, 42, 0.08);
+      margin: 1.5rem 0;
+    }
+    .flow {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin: 2rem 0;
+    }
+    .step-card {
+      flex: 1 1 220px;
+      min-width: 220px;
+      background: white;
+      border-radius: 20px;
+      padding: 1.4rem;
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+      position: relative;
+    }
+    .step-card::after {
+      content: '';
+      width: 48px;
+      height: 48px;
+      position: absolute;
+      right: -24px;
+      top: calc(50% - 24px);
+      background: #dbeafe;
+      border-radius: 50%;
+      display: block;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+    }
+    .step-card:last-child::after { display: none; }
+    .step-number {
+      background: #2563eb;
+      color: white;
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 16px;
+      padding: 1rem;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      margin-top: 1rem;
+    }
+    .card-grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      margin-top: 1rem;
+    }
+    .small-card {
+      background: white;
+      border-radius: 18px;
+      padding: 1.25rem;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+    }
+    .small-card strong {
+      display: block;
+      margin-bottom: 0.4rem;
+      color: #0f172a;
+    }
+    .bubble {
+      background: #eef2ff;
+      border-left: 6px solid #6366f1;
+      padding: 1rem 1.2rem;
+      border-radius: 16px;
+      margin: 1rem 0;
+    }
+    ul {
+      padding-left: 1.2rem;
+    }
+    li {
+      margin-bottom: 0.6rem;
+    }
+    .emoji { margin-right: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <div class="hero-title">Reflexion Agent: simple story + visual guide</div>
+      <p>Learn how this code works using a student-teacher notebook story, step-by-step blocks, and a clean visual flow. Perfect for teaching a 20-year-old in a clear and friendly way.</p>
+    </section>
+
+    <div class="highlight-box">
+      <h2>What this page shows</h2>
+      <ul>
+        <li>How the agent stores its state in a notebook.</li>
+        <li>How the model makes an attempt.</li>
+        <li>How a critic checks the attempt.</li>
+        <li>When the cycle stops.</li>
+      </ul>
+    </div>
+
+    <h2>Meet the team</h2>
+    <div class="card-grid">
+      <div class="small-card">
+        <strong>Notebook</strong>
+        <p>Stores the task, answers, feedback, and attempt count.</p>
+      </div>
+      <div class="small-card">
+        <strong>Student</strong>
+        <p>Makes a new answer each time and records it.</p>
+      </div>
+      <div class="small-card">
+        <strong>Teacher</strong>
+        <p>Reads the latest answer and writes a reflection.</p>
+      </div>
+    </div>
+
+    <h2>Visual flow</h2>
+    <div class="flow">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <h3>Task loaded</h3>
+        <p>The notebook gets the problem it needs to solve.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <h3>Write attempt</h3>
+        <p>The student asks the AI for a new answer and saves it.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <h3>Review answer</h3>
+        <p>The teacher checks the latest answer and writes feedback.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">4</div>
+        <h3>Repeat or stop</h3>
+        <p>If the student has tried less than 4 times, repeat.</p>
+      </div>
+    </div>
+
+    <h2>Step-by-step code parts</h2>
+
+    <div class="highlight-box">
+      <h3>1. The notebook: <code>ReflexionState</code></h3>
+      <p>This is the data structure that keeps everything together.</p>
+      <div class="code-block"><code>class ReflexionState(TypedDict):
+  task: str
+  attempts: List[str]
+  reflections: List[str]
+  iteration: int
+  result: str
+</code></div>
+      <div class="bubble">Imagine a school notebook with sections for the question, answers, teacher notes, and how many times you tried.</div>
+    </div>
+
+    <div class="highlight-box">
+      <h3>2. The student writes an attempt: <code>reflexion_act()</code></h3>
+      <p>This code asks the model for a new answer and stores it.</p>
+      <div class="code-block"><code>def reflexion_act(state: ReflexionState) -> Dict:
+  iteration = state.get("iteration", 0)
+  reflections = state.get("reflections", [])
+  attempts = state.get("attempts", [])
+  task = state.get("task", "")
+  prompt = f"Reflexion #{iteration+1}: {task}\nPast: {PUZZLE}\nNEW ATTEMPT:"
+  msg = llm.invoke([HumanMessage(content=prompt)])
+  print(msg.content)
+  return {"attempts": attempts + [msg.content], "iteration": iteration + 1}
+</code></div>
+      <div class="bubble"><span class="emoji">✏️</span>The student writes the next attempt and increases the try counter.</div>
+    </div>
+
+    <div class="highlight-box">
+      <h3>3. The teacher checks it: <code>reflexion_reflect()</code></h3>
+      <p>This code asks the critic model to judge the latest answer.</p>
+      <div class="code-block"><code>def reflexion_reflect(state: ReflexionState) -> Dict:
+  attempts = state.get("attempts", [])
+  latest = attempts[-1] if attempts else ""
+  task = state.get("task", "")
+  reflection = criticllm.invoke([HumanMessage(f"{task}\nAttempt: {latest}\nREFLECT: correct output?")])
+  return {"reflections": state.get("reflections", []) + [reflection.content]}
+</code></div>
+      <div class="bubble"><span class="emoji">🧠</span>The teacher reads the latest attempt and writes feedback into the notebook.</div>
+    </div>
+
+    <div class="highlight-box">
+      <h3>4. Keep going or stop: <code>reflexion_continue()</code></h3>
+      <p>This decides whether the cycle continues.</p>
+      <div class="code-block"><code>def reflexion_continue(state: ReflexionState) -> Literal["reflect", "end"]:
+  iteration = state.get("iteration", 0)
+  return "end" if iteration >= 4 else "reflect"
+</code></div>
+      <div class="bubble"><span class="emoji">⏳</span>If the student has tried 4 times, the lesson ends. If not, go back and reflect again.</div>
+    </div>
+
+    <h2>Quick story version</h2>
+    <ul>
+      <li><strong>Step 1:</strong> Notebook opens with the task.</li>
+      <li><strong>Step 2:</strong> Student asks the AI for an answer and saves it.</li>
+      <li><strong>Step 3:</strong> Teacher checks the answer and writes a reflection.</li>
+      <li><strong>Step 4:</strong> Check if more practice is needed.</li>
+    </ul>
+
+    <h2>Why this works</h2>
+    <p>It’s basically practice with feedback:</p>
+    <div class="card-grid">
+      <div class="small-card">
+        <strong>Try</strong>
+        <p>Make a new answer.</p>
+      </div>
+      <div class="small-card">
+        <strong>Check</strong>
+        <p>Review the latest attempt.</p>
+      </div>
+      <div class="small-card">
+        <strong>Improve</strong>
+        <p>Learn from the feedback and try again.</p>
+      </div>
+    </div>
+
+    <h2>One last note</h2>
+    <p>This is a simple loop of doing something, checking it, and deciding if you should repeat. That is why it is called a <strong>Reflexion agent</strong>: it reflects on each attempt before moving forward.</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+.env
+.env*
+.ipynb_checkpoints
+.langgraph-data
+.venv
+.vscode
+.nbproject
+.node_modules
+.langgraph_api
+__pycache__/
+*.py[cod]
+*.egg-info/

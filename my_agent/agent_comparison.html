@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LangGraph Agent Comparison</title>
+  <style>
+    body { margin: 0; font-family: Inter, Arial, sans-serif; background: #eef2ff; color: #0f172a; }
+    .page { max-width: 1100px; margin: auto; padding: 2rem 1.5rem 3rem; }
+    .hero { background: linear-gradient(135deg, #4f46e5 0%, #60a5fa 100%); color: white; border-radius: 28px; padding: 2rem; box-shadow: 0 26px 80px rgba(15, 23, 42, 0.16); }
+    .hero h1 { margin: 0 0 0.5rem; font-size: 2.8rem; }
+    .hero p { margin: 0; font-size: 1.05rem; line-height: 1.8; max-width: 820px; }
+    .section { background: white; border-radius: 26px; margin-top: 1.8rem; padding: 1.8rem; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08); }
+    h2 { margin-top: 0; color: #1e293b; }
+    h3 { margin: 1.25rem 0 0.7rem; color: #1d4ed8; }
+    ul { padding-left: 1.2rem; }
+    li { margin-bottom: 0.7rem; }
+    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 1rem; }
+    .card { background: #f8fafc; border-radius: 20px; padding: 1rem 1.2rem; border: 1px solid #e2e8f0; }
+    .card strong { display: block; margin-bottom: 0.5rem; color: #0f172a; }
+    .table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    .table th, .table td { text-align: left; padding: 0.9rem 1rem; border-bottom: 1px solid #e2e8f0; }
+    .table th { background: #eef2ff; color: #1d4ed8; }
+    .analogy { background: #e0f2fe; border-left: 5px solid #3b82f6; padding: 1rem 1.1rem; border-radius: 16px; margin-top: 1rem; }
+    .code { background: #0f172a; color: #e2e8f0; border-radius: 18px; padding: 1rem; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.95rem; line-height: 1.5; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <h1>LangGraph Agent Comparison</h1>
+      <p>This page compares four example agents in your repo and explains the main difference between the three agent styles in a very simple analogy.</p>
+    </section>
+
+    <section class="section">
+      <h2>Which files are compared?</h2>
+      <ul>
+        <li><strong><code>agent.py</code></strong> — basic tool-loop agent.</li>
+        <li><strong><code>reflexion_agent.py</code></strong> — reflexion-style agent.</li>
+        <li><strong><code>reflection_agent_example.py</code></strong> — reflection-style agent example.</li>
+        <li><strong><code>react_agent_example.py</code></strong> — ReAct-style agent example.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Agent comparison table</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Agent</th>
+            <th>What it does</th>
+            <th>Best analogy</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>agent.py</code></td>
+            <td>Calls the model and optionally calls tools in a loop.</td>
+            <td>A waiter taking an order, checking with the kitchen, then returning for more.</td>
+          </tr>
+          <tr>
+            <td><code>reflexion_agent.py</code></td>
+            <td>Makes an attempt, reflects on it, then repeats until satisfied.</td>
+            <td>A student writes an answer, teacher reviews it, and the student rewrites it.</td>
+          </tr>
+          <tr>
+            <td><code>reflection_agent_example.py</code></td>
+            <td>Acts, reviews the answer, revises it, and loops.</td>
+            <td>A writer drafts a paragraph, editor reviews it, writer rewrites it.</td>
+          </tr>
+          <tr>
+            <td><code>react_agent_example.py</code></td>
+            <td>Thinks, acts with a tool, observes the result, and decides whether to continue.</td>
+            <td>A detective uses clues and tools to solve a case step-by-step.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>The three main agent styles</h2>
+      <div class="grid">
+        <div class="card">
+          <strong>1. Basic tool loop agent</strong>
+          <p>This is the style in <code>agent.py</code>. It calls the model, and if the model says it needs a tool, it uses one, then goes back to the model.</p>
+        </div>
+        <div class="card">
+          <strong>2. Reflexion agent</strong>
+          <p>This is the style in <code>reflexion_agent.py</code>. It alternates between trying and reflecting, repeating the loop to improve.</p>
+        </div>
+        <div class="card">
+          <strong>3. ReAct agent</strong>
+          <p>This is the style in <code>react_agent_example.py</code>. It thinks, acts, observes, and may act again based on new information.</p>
+        </div>
+      </div>
+
+      <div class="analogy">
+        <strong>Simple analogy:</strong>
+        <p>Imagine three learners:</p>
+        <ul>
+          <li><strong>Basic tool loop:</strong> a waiter taking orders and going to the kitchen when needed.</li>
+          <li><strong>Reflexion:</strong> a student who answers something, then a teacher reviews and makes the student try again.</li>
+          <li><strong>ReAct:</strong> a detective who thinks about the case, uses tools to collect clues, reads the clues, then decides the next move.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Short code flow for each</h2>
+      <div class="grid">
+        <div class="card">
+          <h3><code>agent.py</code></h3>
+          <div class="code"><code>agent -> maybe tool -> agent -> ...</code></div>
+          <p>Model calls tool only when needed, then returns to the model.</p>
+        </div>
+        <div class="card">
+          <h3><code>reflexion_agent.py</code></h3>
+          <div class="code"><code>act -> reflect -> act -> reflect -> ...</code></div>
+          <p>Alternate between action and reflection continuously.</p>
+        </div>
+        <div class="card">
+          <h3><code>reflection_agent_example.py</code></h3>
+          <div class="code"><code>act -> review -> revise -> act -> ...</code></div>
+          <p>A writer-style loop with explicit review and revision.</p>
+        </div>
+        <div class="card">
+          <h3><code>react_agent_example.py</code></h3>
+          <div class="code"><code>think -> act -> decide -> act/end</code></div>
+          <p>Use tools as part of solving, like a detective with clues.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Which one should you teach?</h2>
+      <ul>
+        <li><strong>Start with <code>agent.py</code></strong> if you want a simple loop that uses tools.</li>
+        <li><strong>Use <code>reflexion_agent.py</code></strong> to show repeated improvement through reflection.</li>
+        <li><strong>Use <code>reflection_agent_example.py</code></strong> to show a clear draft-review-rewrite cycle.</li>
+        <li><strong>Use <code>react_agent_example.py</code></strong> to show how tools and reasoning work together.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Files to open for the exact code</h2>
+      <ul>
+        <li><code>my_agent/agent.py</code></li>
+        <li><code>my_agent/reflexion_agent.py</code></li>
+        <li><code>my_agent/reflection_agent_example.py</code></li>
+        <li><code>my_agent/react_agent_example.py</code></li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

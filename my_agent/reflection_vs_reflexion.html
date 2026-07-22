@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reflection vs Reflexion</title>
+  <style>
+    body { margin: 0; font-family: Inter, Arial, sans-serif; background: #eff6ff; color: #0f172a; }
+    .page { max-width: 1080px; margin: auto; padding: 2rem 1.5rem 3rem; }
+    .hero { background: linear-gradient(135deg, #3b82f6, #60a5fa); color: white; border-radius: 28px; padding: 2.4rem 2rem; box-shadow: 0 26px 90px rgba(15, 23, 42, 0.18); }
+    .hero h1 { margin: 0 0 0.8rem; font-size: clamp(2.5rem, 4vw, 3.4rem); line-height: 1.05; }
+    .hero p { margin: 0; max-width: 680px; font-size: 1.05rem; line-height: 1.8; }
+    .section { background: white; border-radius: 28px; padding: 2rem; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08); margin-top: 2rem; }
+    .section h2 { margin-top: 0; color: #1e293b; }
+    .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 1.5rem; }
+    .card { background: #f8fafc; border-radius: 22px; padding: 1.5rem; border: 1px solid #e2e8f0; display: flex; flex-direction: column; justify-content: space-between; }
+    .card h3 { margin: 0 0 0.9rem; color: #2563eb; }
+    .card p { margin: 0; line-height: 1.8; }
+    .compare-box { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+    .compare-card { background: #f8fafc; border-radius: 24px; padding: 1.5rem; border: 1px solid #c7d2fe; }
+    .compare-card strong { display: block; margin-bottom: 0.8rem; font-size: 1.05rem; color: #1d4ed8; }
+    .compare-card ul { margin: 0; padding-left: 1.1rem; }
+    .compare-card li { margin-bottom: 0.7rem; }
+    .visual { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .bubble { flex: 1 1 280px; background: #e0f2fe; border-radius: 24px; padding: 1.5rem; border: 1px solid #93c5fd; }
+    .bubble h3 { margin-top: 0; color: #1e3a8a; }
+    .bubble p { margin: 0.8rem 0 0; line-height: 1.7; }
+    .highlight { margin-top: 1.5rem; background: linear-gradient(90deg, #dbeafe, #e0f2fe); border-left: 6px solid #3b82f6; border-radius: 18px; padding: 1.4rem; }
+    .highlight p { margin: 0; line-height: 1.75; }
+    .icon { width: 48px; height: 48px; border-radius: 18px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 1rem; background: #c7d2fe; color: #1d4ed8; font-weight: 700; }
+    .lesson { margin-top: 1.5rem; display: grid; gap: 1rem; }
+    .lesson-item { background: #eff6ff; border-radius: 22px; padding: 1.2rem 1.4rem; border: 1px solid #bfdbfe; }
+    .lesson-item strong { display: block; margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <h1>Reflection vs Reflexion</h1>
+      <p>Two very similar ideas, but with a different feel. This page shows the difference as stories and visuals, without code. You’ll see how each method works like a real person learning or solving a problem.</p>
+    </section>
+
+    <section class="section">
+      <h2>What these words mean</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Reflection</h3>
+          <p>This is a tidy draft-review-rewrite cycle. It’s like editing one answer carefully.</p>
+        </div>
+        <div class="card">
+          <h3>Reflexion</h3>
+          <p>This is a repeated attempt loop. It is more like trying again and again, each time with new insight.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Best analogy: writer vs student</h2>
+      <div class="visual">
+        <div class="bubble">
+          <div class="icon">✍️</div>
+          <h3>Reflection is like a writer</h3>
+          <p>The writer creates a first draft, gives it to an editor, then rewrites the same draft with the notes. The focus is on polishing a single answer.</p>
+        </div>
+        <div class="bubble">
+          <div class="icon">🎓</div>
+          <h3>Reflexion is like a student</h3>
+          <p>The student answers a question, listens to feedback, then attempts a new answer. This repeats until the student gets it better.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Step-by-step feeling</h2>
+      <div class="compare-box">
+        <div class="compare-card">
+          <strong>Reflection flow</strong>
+          <ul>
+            <li>Write an answer.</li>
+            <li>Review it carefully.</li>
+            <li>Improve the same answer.</li>
+            <li>Repeat if needed.</li>
+          </ul>
+        </div>
+        <div class="compare-card">
+          <strong>Reflexion flow</strong>
+          <ul>
+            <li>Make an attempt.</li>
+            <li>Think about what was wrong.</li>
+            <li>Try again with the new idea.</li>
+            <li>Repeat until it feels right.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Another way to see it</h2>
+      <div class="lesson">
+        <div class="lesson-item">
+          <strong>Reflection: the art student</strong>
+          <p>An art student paints a picture, then a teacher gives review notes like “add more contrast” or “make the sky clearer.” The student updates the painting based on that feedback.</p>
+        </div>
+        <div class="lesson-item">
+          <strong>Reflexion: the athlete</strong>
+          <p>An athlete tries a jump, the coach says “your takeoff was too slow,” and the athlete jumps again with a better start. Each attempt learns from the previous one.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Why both exist</h2>
+      <p>They are both learning loops, but they feel different:</p>
+      <ul>
+        <li><strong>Reflection</strong> is more structured and editorial. It is great when you want to improve one answer carefully.</li>
+        <li><strong>Reflexion</strong> is more iterative and experimental. It is great when you want to try many small improvements over time.</li>
+      </ul>
+      <div class="highlight">
+        <p><strong>Quick rule:</strong> if the process is “draft → review → rewrite,” think <strong>Reflection</strong>. If it is “try → think → retry,” think <strong>Reflexion</strong>.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>How to explain this to a friend</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Reflection phrase</h3>
+          <p>“I wrote something, got feedback, and improved the same thing.”</p>
+        </div>
+        <div class="card">
+          <h3>Reflexion phrase</h3>
+          <p>“I tried it, learned from it, and tried again.”</p>
+        </div>
+      </div>
+      <div class="highlight">
+        <p>Reflection is like polishing a single diamond. Reflexion is like making many attempts until you find the best one.</p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

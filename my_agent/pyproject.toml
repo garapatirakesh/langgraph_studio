@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "my_agent"
+version = "0.0.1"
+description = "Langgraph example agent package"
+readme = "README.md"
+
+requires-python = ">=3.11"
+dependencies = [
+	"langgraph",
+	"tavily-python",
+	"langchain_community",
+	"langchain_openai",
+	"typing-extensions",
+	"python-dotenv>=1.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["my_agent*"]

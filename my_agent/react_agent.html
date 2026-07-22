@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReAct Agent Guide</title>
+  <style>
+    body { margin: 0; font-family: Inter, Arial, sans-serif; background: #f7f7ff; color: #111827; }
+    .container { max-width: 1000px; margin: auto; padding: 2rem 1.2rem 3rem; }
+    .hero { background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%); color: white; border-radius: 28px; padding: 2rem; box-shadow: 0 24px 70px rgba(15, 23, 42, 0.16); }
+    .hero h1 { margin: 0 0 0.8rem; font-size: 2.6rem; }
+    .hero p { margin: 0; font-size: 1.05rem; line-height: 1.75; }
+    .card { background: white; border-radius: 24px; padding: 1.5rem; box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08); margin-top: 1.6rem; }
+    .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .step { background: #eef2ff; border-radius: 18px; padding: 1.2rem; position: relative; }
+    .step::before { content: attr(data-step); position: absolute; top: 1rem; right: 1rem; font-weight: 800; color: #7c3aed; }
+    .code { background: #111827; color: #e2e8f0; border-radius: 18px; padding: 1rem; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.95rem; line-height: 1.5; }
+    ul { padding-left: 1.15rem; }
+    li { margin-bottom: 0.75rem; }
+    .highlight { background: #ede9fe; border-left: 6px solid #7c3aed; padding: 1rem 1.1rem; border-radius: 14px; margin: 1.4rem 0; }
+    .small-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .small-card { background: #ffffff; border-radius: 18px; padding: 1rem; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06); }
+    .small-card strong { display: block; margin-bottom: 0.6rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <h1>ReAct Agent Guide</h1>
+      <p>Understand the ReAct agent with a visual story: the model thinks, acts, checks results, and uses tools to solve the task step-by-step.</p>
+    </section>
+
+    <div class="card">
+      <h2>What is a ReAct agent?</h2>
+      <p>A ReAct agent is like a detective who alternates between thinking and doing. It may call tools to gather info, then use that info to answer the question.</p>
+      <div class="small-grid">
+        <div class="small-card">
+          <strong>Goal</strong>
+          <p>Use reasoning plus actions to solve a task.</p>
+        </div>
+        <div class="small-card">
+          <strong>Use case</strong>
+          <p>Great for tasks that need external help like search or calculations.</p>
+        </div>
+        <div class="small-card">
+          <strong>Pattern</strong>
+          <p>Think → Act → Observe → Think again.</p>
+        </div>
+      </div>
+    </div>
+
+    <h2>How it works</h2>
+    <div class="flow">
+      <div class="step" data-step="1">
+        <strong>Think</strong>
+        <p>The model decides what it should do first.</p>
+      </div>
+      <div class="step" data-step="2">
+        <strong>Action</strong>
+        <p>It uses a tool or writes a partial answer.</p>
+      </div>
+      <div class="step" data-step="3">
+        <strong>Observe</strong>
+        <p>It reads the tool output or result.</p>
+      </div>
+      <div class="step" data-step="4">
+        <strong>Decide</strong>
+        <p>Based on new info, it either acts again or finishes.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Easy code example</h2>
+      <p>This is the basic ReAct pattern using a tool node and a thought/reasoning loop.</p>
+      <div class="code"><code>class ReactState(TypedDict):
+  task: str
+  actions: List[str]
+  observations: List[str]
+  final_answer: str
+
+
+def react_think(state: ReactState) -> Dict:
+  task = state.get("task", "")
+  return {"thought": f"I should find info for: {task}"}
+
+
+def react_act(state: ReactState) -> Dict:
+  thought = state.get("thought", "")
+  action = f"Search for: {thought}"
+  tool_result = search_tool(action)
+  return {"actions": state.get("actions", []) + [action], "observations": state.get("observations", []) + [tool_result]}
+
+
+def react_decide(state: ReactState) -> Literal["act", "end"]:
+  observations = state.get("observations", [])
+  if len(observations) >= 2:
+    return "end"
+  return "act"
+</code></div>
+      <div class="highlight">A ReAct agent uses tools as part of its workflow, not just plain text. That makes it better at real-world tasks.</div>
+    </div>
+
+    <div class="card">
+      <h2>What each part does</h2>
+      <ul>
+        <li><strong>ReactState</strong> keeps the task, actions taken, and what the agent saw.</li>
+        <li><strong>react_think()</strong> is the model's planning step.</li>
+        <li><strong>react_act()</strong> is where the tool is called or action is taken.</li>
+        <li><strong>react_decide()</strong> chooses whether to run another action or finish.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Student-friendly story</h2>
+      <p>It is like a detective solving a case:</p>
+      <ul>
+        <li>They think about the clue.</li>
+        <li>They take an action (look up info or ask a tool).</li>
+        <li>They read the result.</li>
+        <li>They decide if they need another clue.</li>
+      </ul>
+    </div>
+
+    <h2>Why it is useful</h2>
+    <p>ReAct agents are good when you need real actions, like searching or using calculators, instead of just answering from memory.</p>
+  </div>
+</body>
+</html>
